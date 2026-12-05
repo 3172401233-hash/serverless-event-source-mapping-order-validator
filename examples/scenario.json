@@ -1,0 +1,17 @@
+[
+  {"type": "mapping", "action": "create", "mapping_id": "m1", "function": "fn", "batch_size": 2},
+  {"type": "mapping", "action": "create", "mapping_id": "m2", "function": "fn", "batch_size": 2},
+  {"type": "concurrency", "function": "fn", "limit": 4},
+  {"type": "key", "key": "user-1", "count": 4},
+  {"type": "key", "key": "user-2", "count": 2},
+  {"type": "batch"},
+  {"type": "failure", "invocation": "inv-1"},
+  {"type": "retry"},
+  {"type": "key", "key": "user-1", "count": 4},
+  {"type": "batch"},
+  {"type": "failure", "invocation": "inv-5", "failed_message": "msg-8"},
+  {"type": "pause", "mapping_id": "m2", "action": "pause"},
+  {"type": "retry"},
+  {"type": "mapping", "action": "delete", "mapping_id": "m2"},
+  {"type": "batch"}
+]
